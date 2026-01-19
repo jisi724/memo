@@ -20,18 +20,34 @@ This project runs [Memos](https://github.com/usememos/memos) (a Flomo alternativ
 
 We use **GitHub** to sync this configuration to your Mac Mini.
 
-1. **Push Code**:
+1. **Push Code** (Local):
    ```bash
-   git init
    git add .
-   git commit -m "Initial config"
-   # git remote add origin <your-repo-url>
-   # git push -u origin main
+   git commit -m "update config"
+   git push
    ```
 2. **Pull on Mini**:
-   - Clone the repo.
-   - Create `.env` with your **Real Tunnel Token**.
-   - Run `docker-compose up -d`.
+   ```bash
+   cd ~/Projects/memo
+   git pull
+   # Create .env with your Real Tunnel Token if not exists
+   docker compose up -d
+   ```
+
+## 🔄 Maintenance & Updates
+
+To update Memos to the latest version or apply config changes:
+
+```bash
+# On Mac Mini
+cd ~/Projects/memo
+git pull                 # Get latest config
+docker compose pull      # Download latest Memos image
+docker compose up -d     # Restart containers (only if changed)
+```
+
+## ⚡ Optimization Note
+This setup forces Cloudflare Tunnel to use the **HTTP2** protocol (`--protocol http2`). This is crucial for stability in China, as the default QUIC protocol is often throttled.
 
 ## 🛠 Features
 
@@ -41,6 +57,6 @@ We use **GitHub** to sync this configuration to your Mac Mini.
 
 ## 📂 Project Structure
 
-- `docker-compose.yml`: Service definition.
+- `docker-compose.yml`: Service definition (Memos + Cloudflared).
 - `memos_data/`: Database and uploaded files (Gitignored).
 - `.env`: Secrets (Gitignored).
